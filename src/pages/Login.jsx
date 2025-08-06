@@ -1,8 +1,10 @@
 import { useForm } from 'react-hook-form';
 import { login } from '../services/authService';
 import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 
 export default function Login() {
+    const navigate = useNavigate();
   const { register, handleSubmit, formState: { errors } } = useForm();
   const [errorMsg, setErrorMsg] = useState('');
 
@@ -12,7 +14,7 @@ export default function Login() {
       localStorage.setItem('token', res.token);
       localStorage.setItem('username', res.username);
       localStorage.setItem('userId', res.userId);
-      window.location.href = '/dashboard';
+      navigate('/dashboard');
     } catch (error) {
       setErrorMsg('Credenciales inválidas');
     }
